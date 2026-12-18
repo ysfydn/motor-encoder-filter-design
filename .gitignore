@@ -1,0 +1,5 @@
+*.asv
+*.mat
+*.mex*
+slprj/
+data/raw/

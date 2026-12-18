@@ -1,0 +1,55 @@
+Speed resolution of one encoder count per 10 ms: K = 0.1961 rpm
+Runs: 10, samples per run: 1050, duration 10.50 s
+dt: mean 0.01000 s, median 0.01000 s, min 0.00906 s, max 0.01004 s -> fs = 99.96 Hz
+Intervals that deviate from 10 ms by > 0.5 ms: 10 of 10490, missing samples: 0, NaN: 0
+max |v_from_counts - logged Velocity| = 1.000 rpm
+Welch: Hann window, L = 256 (2.56 s), 50% overlap, NFFT = 1024, bin = 0.098 Hz, 10 runs averaged
+Plateau segments: 30 CW, 20 CCW, 68 samples each
+CW  plateau ripple: std 0.79 rpm, peak-to-peak 3.1 rpm
+CCW plateau ripple: std 9.40 rpm, peak-to-peak 24.7 rpm
+CCW ripple peak at 38.7 Hz
+  band  0- 5 Hz: CW 0.107 rpm^2, CCW 0.158 rpm^2
+  band  5-10 Hz: CW 0.013 rpm^2, CCW 0.221 rpm^2
+  band 10-15 Hz: CW 0.014 rpm^2, CCW 0.498 rpm^2
+  band 15-20 Hz: CW 0.021 rpm^2, CCW 2.440 rpm^2
+  band 20-30 Hz: CW 0.090 rpm^2, CCW 8.446 rpm^2
+  band 30-35 Hz: CW 0.074 rpm^2, CCW 5.715 rpm^2
+  band 35-42 Hz: CW 0.116 rpm^2, CCW 62.376 rpm^2
+  band 42-50 Hz: CW 0.162 rpm^2, CCW 5.552 rpm^2
+  90.0 % of the speed-signal power lies below 0.68 Hz
+  95.0 % of the speed-signal power lies below 1.17 Hz
+  99.0 % of the speed-signal power lies below 3.12 Hz
+  99.5 % of the speed-signal power lies below 4.49 Hz
+  99.9 % of the speed-signal power lies below 10.06 Hz
+CW step: steady speed 466.5 rpm, 63% time constant tau ~ 26 ms, 10-90% rise 51 ms, f_3dB = 1/(2 pi tau) = 6.0 Hz
+
+Mask: fp = 8 Hz (w_p = 0.16 pi), Ap = 1 dB, fs_stop = 30 Hz (w_s = 0.60 pi), As = 35 dB
+Ripple-to-resolution ratio: 20log10(9.40/0.196) = 33.6 dB
+
+IIR step 1: bilinear transform, T = 1.  Linear gains: A_p = 0.8913, A_s = 0.0178
+IIR: Omega_p = 0.5135, Omega_s = 2.7528, ratio = 5.3607, N_exact = 2.802 -> N = 3, Omega_c = 0.6432 (w_c = 0.1981 pi, f_c = 9.90 Hz)
+     stopband check: |H(Omega_s)| = -37.9 dB
+     b_k = 1.0000
+     analog poles: -0.3216+0.5570i    -0.6432+0.0000i    -0.3216-0.5570i
+     2nd-order section: b = [0.07258 0.14516 0.07258], a = [1 -1.25831 0.54863]
+     section poles: 0.6292 +/- j0.3909  (|p| = 0.7407)
+     1st-order section: b = [0.24335 0.24335], a = [1 -0.51331]
+     max coefficient difference hand vs butter(): 4.44e-16
+     verification: min passband gain -0.997 dB (spec -1), max stopband gain -37.9 dB (spec -35)
+     group delay: 3.11 samples at DC, mean 3.62 samples (36.2 ms) over 0-fp, max 4.54 samples
+
+FIR try M = 15: min passband -0.064 dB, max stopband -42.1 dB
+FIR: dw = 0.44 pi, w_c = 0.38 pi (19.0 Hz), Hann -> M >= 6.2pi/dw = 14.09 -> M = 15
+     w[n] = 0.0000 0.0495 0.1883 0.3887 0.6113 0.8117 0.9505 1.0000 0.9505 0.8117 0.6113 0.3887 0.1883 0.0495 0.0000
+     h[n] = 0.00000  0.00202 -0.00370 -0.03087 -0.02761  0.08844  0.28130  0.38000  0.28130  0.08844 -0.02761 -0.03087 -0.00370  0.00202  0.00000
+     sum h = 0.9991 (DC gain -0.007 dB)
+     verification: min passband gain -0.064 dB, max stopband gain -42.1 dB, delay (M-1)/2 = 7 samples = 70 ms
+     -6 dB frequency 19.0 Hz
+
+Noise power above 30 Hz: raw 19.505 rpm^2, IIR 0.00025, FIR 0.00011 -> reduction IIR 48.9 dB, FIR 52.3 dB
+CCW plateau ripple std: raw 9.40 rpm, IIR 0.59 rpm, FIR 1.39 rpm (24.1 dB / 16.6 dB)
+CW step 10-90% rise: raw 50.5 ms, IIR 54.3 ms, FIR 51.2 ms
+CW step 50% crossing shift: IIR 37.0 ms, FIR 72.2 ms
+CW step overshoot: raw 0.13 %, IIR 0.02 %, FIR -0.13 %
+Multiplications per sample: IIR direct form 7 (cascade SOS+1st order 8), FIR 13 (7 with symmetry)
+Delay: IIR 36.2 ms (mean group delay in passband), FIR 70.0 ms (constant)
